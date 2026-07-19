@@ -1,7 +1,16 @@
 import 'leaflet/dist/leaflet.css';
 import { useEffect, useState } from 'react';
 import { MapContainer, TileLayer, CircleMarker, Popup } from 'react-leaflet';
+import L from 'leaflet';
 import supabase from '../lib/supabase';
+
+// Fix for Leaflet default icon not loading in Vite
+delete (L.Icon.Default.prototype as any)._getIconUrl;
+L.Icon.Default.mergeOptions({
+  iconRetinaUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/marker-icon-2x.png',
+  iconUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/marker-icon.png',
+  shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/marker-shadow.png',
+});
 
 interface Complaint {
   id: string;
@@ -37,8 +46,7 @@ export default function HeatMap() {
       const { data, error: fetchError } = await supabase
         .from('complaints')
         .select('*')
-        .order('created_at', { ascending: false })
-        .limit(20);
+        .order('created_at', { ascending: false });
 
       if (fetchError) {
         throw new Error(`Failed to fetch complaints: ${fetchError.message}`);
@@ -77,6 +85,16 @@ export default function HeatMap() {
   const getCategoryLabel = (category: string): string => {
     return category.replace(/_/g, ' ').replace(/\b\w/g, (char) => char.toUpperCase());
   };
+
+  const pendingCount = complaints.filter((complaint) => {
+    const status = String(complaint.status || '').toLowerCase();
+    return status === 'open' || status === 'in_progress' || status === 'escalated';
+  }).length;
+
+  const completedCount = complaints.filter((complaint) => {
+    const status = String(complaint.status || '').toLowerCase();
+    return status === 'resolved';
+  }).length;
 
   if (loading) {
     return (
@@ -125,7 +143,7 @@ export default function HeatMap() {
                   <div className="mb-1 text-white/80">
                     <span className="font-semibold">Status:</span>{' '}
                     <span className="text-xs px-2 py-1 rounded bg-white/20 ml-1">
-                      {complaint.status.replace(/_/g, ' ')}
+                      {String(complaint.status).replace(/_/g, ' ')}
                     </span>
                   </div>
                   <div className="mb-1 text-white/80">
@@ -144,7 +162,7 @@ export default function HeatMap() {
                     <span className="font-semibold">Department:</span> {complaint.department}
                   </div>
                   <div className="text-xs text-gray-400 mt-2">
-                    ID: {complaint.id.substring(0, 8)}...
+                    ID: {String(complaint.id).substring(0, 8)}...
                   </div>
                 </div>
               </Popup>
@@ -176,8 +194,8 @@ export default function HeatMap() {
             />
             <span className="font-medium">High</span>
           </div>
-          <div className="ml-6 text-white/40 font-mono text-xs">
-            Total: {complaints.length} complaint{complaints.length !== 1 ? 's' : ''}
+          <div className="ml-6 text-white/60 font-mono text-xs">
+            Total: {complaints.length} • Pending: {pendingCount} • Completed: {completedCount}
           </div>
         </div>
       </div>

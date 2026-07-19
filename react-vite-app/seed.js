@@ -31,6 +31,16 @@ const categories = ['streetlight', 'drainage', 'road_damage', 'encroachment', 'u
 const severities = ['low', 'medium', 'high'];
 const statuses = ['open', 'in_progress', 'resolved'];
 
+// Category-appropriate Unsplash image URLs
+const categoryImageMap = {
+  streetlight: 'https://images.unsplash.com/photo-1503428593586-e225b39bddfe?w=400',
+  drainage: 'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=400',
+  road_damage: 'https://images.unsplash.com/photo-1515162305285-0293e4767cc2?w=400',
+  dumping: 'https://images.unsplash.com/photo-1621451537084-482c73073a0f?w=400',
+  unsafe_area: 'https://images.unsplash.com/photo-1519501025264-65ba15a82390?w=400',
+  encroachment: 'https://images.unsplash.com/photo-1519452575417-564c1401ecc0?w=400',
+};
+
 // Description templates by category
 const descriptionTemplates = {
   streetlight: [
@@ -162,7 +172,7 @@ async function seedComplaints() {
       category,
       severity: getRandomElement(severities),
       description: getDescriptionForCategory(category),
-      photo_url: 'https://placehold.co/400x300',
+      photo_url: categoryImageMap[category],
       lat: coords.lat,
       lng: coords.lng,
       ward,

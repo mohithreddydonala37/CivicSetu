@@ -40,11 +40,11 @@ export async function submitToAuthority(
     emailjs.init(publicKey);
 
     // Format category and location for email
-    const categoryLabel = complaint.category
+    const categoryLabel = String(complaint.category)
       .replace(/_/g, ' ')
       .replace(/\b\w/g, (char) => char.toUpperCase());
 
-    const severityLabel = complaint.severity.charAt(0).toUpperCase() + complaint.severity.slice(1);
+    const severityLabel = String(complaint.severity).charAt(0).toUpperCase() + String(complaint.severity).slice(1);
 
     const locationCoords = `Latitude: ${complaint.lat.toFixed(6)}, Longitude: ${complaint.lng.toFixed(6)}`;
 

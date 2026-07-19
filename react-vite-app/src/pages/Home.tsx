@@ -6,11 +6,11 @@ export default function Home() {
   useEffect(() => {
     // Animate counters when component mounts
     const intervals = [
-      setInterval(() => setCounters(prev => ({...prev, issues: Math.min(prev.issues + 30, 1000)})), 30),
-      setInterval(() => setCounters(prev => ({...prev, resolution: Math.min(prev.resolution + 1.5, 95)})), 40),
-      setInterval(() => setCounters(prev => ({...prev, departments: Math.min(prev.departments + 1.5, 50)})), 35),
+      setInterval(() => setCounters(prev => ({ ...prev, issues: Math.min(prev.issues + 30, 1000) })), 30),
+      setInterval(() => setCounters(prev => ({ ...prev, resolution: Math.min(prev.resolution + 1.5, 95) })), 40),
+      setInterval(() => setCounters(prev => ({ ...prev, departments: Math.min(prev.departments + 1.5, 50) })), 35),
     ];
-    
+
     return () => intervals.forEach(interval => clearInterval(interval));
   }, []);
 
@@ -52,7 +52,7 @@ export default function Home() {
         <div className="absolute top-20 left-10 w-72 h-72 bg-teal-500/20 rounded-full mix-blend-multiply filter blur-3xl animate-pulse"></div>
         <div className="absolute top-40 right-10 w-72 h-72 bg-cyan-500/20 rounded-full mix-blend-multiply filter blur-3xl animate-pulse" style={{ animationDelay: '2s' }}></div>
         <div className="absolute -bottom-8 left-1/2 w-72 h-72 bg-indigo-500/20 rounded-full mix-blend-multiply filter blur-3xl animate-pulse" style={{ animationDelay: '4s' }}></div>
-        
+
         {/* Additional floating elements */}
         <div className="absolute top-1/3 right-1/4 w-48 h-48 bg-pink-500/10 rounded-full mix-blend-screen filter blur-3xl animate-float"></div>
         <div className="absolute bottom-1/4 left-1/3 w-56 h-56 bg-blue-500/10 rounded-full mix-blend-screen filter blur-3xl animate-float" style={{ animationDelay: '1s' }}></div>
@@ -87,7 +87,7 @@ export default function Home() {
           {/* CTA Buttons with enhanced effects */}
           <div className="flex flex-col sm:flex-row gap-4 justify-center mb-16 animate-scaleIn"
             style={{ animationDelay: '0.3s' }}>
-            <a href="/report" 
+            <a href="/report"
               className="group relative px-8 py-4 rounded-lg overflow-hidden font-bold text-lg
                 transform hover:scale-105 active:scale-95 transition-all duration-300
                 shadow-lg hover:shadow-2xl hover:shadow-teal-500/50"
@@ -100,8 +100,8 @@ export default function Home() {
                 Start Reporting
               </div>
             </a>
-            
-            <a href="/dashboard" 
+
+            <a href="/dashboard"
               className="group relative px-8 py-4 rounded-lg overflow-hidden font-bold text-lg
                 transform hover:scale-105 active:scale-95 transition-all duration-300
                 text-white border-2 border-white/30 hover:border-white/60
@@ -153,12 +153,12 @@ export default function Home() {
         <div className="absolute inset-0 -z-10">
           <div className="absolute inset-0 bg-gradient-to-r from-teal-500/5 to-cyan-500/5"></div>
         </div>
-        
+
         <div className="max-w-6xl mx-auto">
           <h2 className="text-3xl sm:text-4xl font-bold text-center mb-12 text-white animate-fadeInUp">
             Making an Impact
           </h2>
-          
+
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {[
               { number: counters.issues, label: 'Issues Reported', suffix: '+', color: 'from-teal-400 to-cyan-400' },
@@ -187,7 +187,7 @@ export default function Home() {
         <div className="max-w-2xl mx-auto animate-fadeInUp"
           style={{ animationDelay: '1s' }}>
           <p className="text-white/70 mb-6">Ready to make your city better?</p>
-          <a href="/report" 
+          <a href="/report"
             className="inline-block px-12 py-4 bg-gradient-to-r from-teal-500 to-cyan-500 
               text-white font-bold rounded-xl shadow-lg hover:shadow-2xl
               transform hover:scale-105 active:scale-95 transition-all duration-200

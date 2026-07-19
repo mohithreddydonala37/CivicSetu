@@ -2,6 +2,7 @@ import HeatMap from '../components/HeatMap';
 import WardStatistics from '../components/WardStatistics';
 import WeeklyResolvedChart from '../components/WeeklyResolvedChart';
 import RouteSafetyChecker from '../components/RouteSafetyChecker';
+import ErrorBoundary from '../components/ErrorBoundary';
 
 export default function Dashboard() {
   return (
@@ -28,7 +29,7 @@ export default function Dashboard() {
           </p>
         </div>
 
-        {/* HeatMap Section */}
+        {/* HeatMap Section - Wrapped in Error Boundary */}
         <div className="mb-8 backdrop-blur-xl bg-gradient-to-br from-cyan-900/20 to-blue-900/20 border-2 border-cyan-500/40 rounded-3xl shadow-2xl overflow-hidden 
           hover:border-cyan-400/60 hover:shadow-cyan-500/30 transition-all duration-300 transform hover:scale-101 hover:-translate-y-1 animate-fadeInUp"
           style={{ animationDelay: '0.1s', boxShadow: '0 0 20px rgba(0, 217, 255, 0.1)' }}>
@@ -39,12 +40,14 @@ export default function Dashboard() {
             </h2>
             <p className="text-white/60 text-sm mt-2">Visualize complaints across the city</p>
           </div>
-          <HeatMap />
+          <ErrorBoundary sectionName="HeatMap">
+            <HeatMap />
+          </ErrorBoundary>
         </div>
 
         {/* Statistics Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
-          {/* Ward Statistics */}
+          {/* Ward Statistics - Wrapped in Error Boundary */}
           <div className="backdrop-blur-xl bg-gradient-to-br from-cyan-900/20 to-blue-900/20 border-2 border-cyan-500/40 rounded-3xl shadow-2xl overflow-hidden 
             hover:border-cyan-400/60 hover:shadow-cyan-500/30 transition-all duration-300 transform hover:scale-101 hover:-translate-y-1 animate-fadeInUp"
             style={{ animationDelay: '0.2s', boxShadow: '0 0 20px rgba(0, 217, 255, 0.1)' }}>
@@ -55,10 +58,12 @@ export default function Dashboard() {
               </h2>
               <p className="text-white/60 text-sm mt-2">Performance by ward</p>
             </div>
-            <WardStatistics />
+            <ErrorBoundary sectionName="WardStatistics">
+              <WardStatistics />
+            </ErrorBoundary>
           </div>
 
-          {/* Weekly Resolved Chart */}
+          {/* Weekly Resolved Chart - Wrapped in Error Boundary */}
           <div className="backdrop-blur-xl bg-gradient-to-br from-cyan-900/20 to-blue-900/20 border-2 border-cyan-500/40 rounded-3xl shadow-2xl overflow-hidden 
             hover:border-cyan-400/60 hover:shadow-cyan-500/30 transition-all duration-300 transform hover:scale-101 hover:-translate-y-1 animate-fadeInUp"
             style={{ animationDelay: '0.3s', boxShadow: '0 0 20px rgba(0, 217, 255, 0.1)' }}>
@@ -69,11 +74,13 @@ export default function Dashboard() {
               </h2>
               <p className="text-white/60 text-sm mt-2">Last 4 weeks overview</p>
             </div>
-            <WeeklyResolvedChart />
+            <ErrorBoundary sectionName="WeeklyResolvedChart">
+              <WeeklyResolvedChart />
+            </ErrorBoundary>
           </div>
         </div>
 
-        {/* Route Safety Checker */}
+        {/* Route Safety Checker - Wrapped in Error Boundary */}
         <div className="backdrop-blur-xl bg-gradient-to-br from-cyan-900/20 to-blue-900/20 border-2 border-cyan-500/40 rounded-3xl shadow-2xl overflow-hidden 
           hover:border-cyan-400/60 hover:shadow-cyan-500/30 transition-all duration-300 transform hover:scale-101 hover:-translate-y-1 animate-fadeInUp"
           style={{ animationDelay: '0.4s', boxShadow: '0 0 20px rgba(0, 217, 255, 0.1)' }}>
@@ -84,7 +91,9 @@ export default function Dashboard() {
             </h2>
             <p className="text-white/60 text-sm mt-2">Check for unsafe areas on your route</p>
           </div>
-          <RouteSafetyChecker />
+          <ErrorBoundary sectionName="RouteSafetyChecker">
+            <RouteSafetyChecker />
+          </ErrorBoundary>
         </div>
 
         {/* Footer Info */}

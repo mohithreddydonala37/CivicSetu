@@ -147,8 +147,8 @@ export default function WardStatistics() {
                 <td className="px-6 py-4 text-center text-white/80 font-semibold">{stat.total}</td>
                 <td className="px-6 py-4 text-center text-white/80 font-semibold">{stat.resolved}</td>
                 <td className="px-6 py-4 text-center">
-                    <div className="w-16 bg-cyan-900/30 rounded-full h-2 overflow-hidden transform hover:scale-110 transition-transform" style={{ border: '1px solid rgba(0, 217, 255, 0.2)' }}>
-                    <div className="w-16 bg-white/10 rounded-full h-2 overflow-hidden transform hover:scale-110 transition-transform">
+                  <div className="flex items-center justify-center gap-2">
+                    <div className="w-16 bg-white/10 rounded-full h-2 overflow-hidden transform hover:scale-110 transition-transform" style={{ border: '1px solid rgba(0, 217, 255, 0.2)' }}>
                       <div
                         className={`h-full transition-all duration-500 bg-gradient-to-r ${getProgressBarColor(stat.resolutionRate)}`}
                         style={{ 
